@@ -96,6 +96,17 @@ func TestReplace(t *testing.T) {
 	}
 }
 
+func TestReplaceAllStringWithNonParticipatingCaptureGroupReplacement(t *testing.T) {
+  r := pcre.MustCompile(`^(BRAVO-(GOLF)|(ALPHA|BRAVO|CHARLIE|DELTA|ECHO|FOXTROT)).*`)
+  defer r.Close()
+
+  testStr := "BRAVO-CHARLIE something"
+  newStr := r.ReplaceAllString(testStr, "${2}${3}")
+  if newStr != "BRAVO" {
+    t.Errorf(`expected "BRAVO", got "%s"`, newStr)
+  }
+}
+
 func TestSplit(t *testing.T) {
 	r := pcre.MustCompile("a*")
 	defer r.Close()

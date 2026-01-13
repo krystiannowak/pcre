@@ -417,6 +417,11 @@ func (r *Regexp) ReplaceAll(src, repl []byte) []byte {
 				return ""
 			}
 
+			// If the capture group didn't participate in the match, return empty string
+			if match[2*i] == Unset {
+				return ""
+			}
+
 			// Return match
 			return string(src[match[2*i]:match[(2*i)+1]])
 		})
